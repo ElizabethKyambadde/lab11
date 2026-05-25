@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Top 10 Scores</title></head>
+<body>
+
+<h1>Top 10 Scores</h1>
+
+<table border="1">
+    <tr>
+        <th>Rank</th>
+        <th>Player Name</th>
+        <th>Tries</th>
+        <th>Date/Time</th>
+    </tr>
+    <tr th:each="score, stat : ${scores}">
+        <td th:text="${stat.index + 1}"></td>
+        <td th:text="${score.playerName}"></td>
+        <td th:text="${score.tries}"></td>
+        <td th:text="${score.dateTime}"></td>
+    </tr>
+</table>
+
+<br/>
+<a href="/game">Play Again</a>
+<br/><br/>
+<a href="/">Go to Home</a>
+
+</body>
+</html>
